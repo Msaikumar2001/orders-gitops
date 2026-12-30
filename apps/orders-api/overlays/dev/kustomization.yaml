@@ -12,4 +12,4 @@ configMapGenerator:
       - APP_ENV=dev
 images:
   - name: ghcr.io/msaikumar2001/orders-api
-    newTag: sha-0000000
+    newTag: sha-2a7dc99
