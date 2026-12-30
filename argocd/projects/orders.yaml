@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: orders
+  namespace: argocd
+spec:
+  description: Orders platform
+  sourceRepos:
+    - https://github.com/msaikumar2001/orders-gitops.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: orders-*
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

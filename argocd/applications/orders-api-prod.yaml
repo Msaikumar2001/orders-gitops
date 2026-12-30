@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-api-prod
+  namespace: argocd
+spec:
+  project: orders
+  source:
+    repoURL: https://github.com/msaikumar2001/orders-gitops.git
+    targetRevision: main
+    path: apps/orders-api/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: orders-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
